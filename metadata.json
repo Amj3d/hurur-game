@@ -1,0 +1,6 @@
+{
+  "name": "The Last Elevator",
+  "description": "A 3D psychological horror browser game where you work the night shift as an elevator operator inside the decaying Grand Meridian Hotel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #07080a;
+  --surface-steel: rgba(13, 14, 18, 0.92);
+  --surface-panel: rgba(17, 18, 22, 0.94);
+  --brass: #c8a265;
+  --brass-muted: rgba(200, 162, 101, 0.28);
+  --brass-dim: rgba(200, 162, 101, 0.14);
+  --ivory: #e6dfd3;
+  --ivory-muted: #9e9688;
+  --crimson: #c92a35;
+  --crimson-deep: #6d131a;
+  --sage: #4c8c6f;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-body);
+}
+
+.game-active-lock {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cinematic vignette and film grain overlay (zero GPU blur cost) */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(4, 5, 7, 0.42) 76%,
+    rgba(2, 2, 4, 0.86) 100%
+  );
+}
+
+.danger-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(120, 12, 20, 0) 35%,
+    rgba(140, 16, 26, 0.25) 75%,
+    rgba(120, 10, 18, 0.65) 100%
+  );
+}
+
+/* Crisp custom range input for settings */
+input[type='range'].hotel-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(200, 162, 101, 0.25);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].hotel-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--brass);
+  border: 1px solid #0b0c0f;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type='range'].hotel-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].hotel-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--brass);
+  border: 1px solid #0b0c0f;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* Subtle scrollbar for modals / guide */
+.hotel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.hotel-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+.hotel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(200, 162, 101, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keyframe for brief screen shake on jump scare */
+@keyframes scare-shake {
+  0% { transform: translate(0, 0); }
+  15% { transform: translate(-6px, 4px); }
+  30% { transform: translate(6px, -4px); }
+  45% { transform: translate(-5px, -3px); }
+  60% { transform: translate(5px, 3px); }
+  75% { transform: translate(-3px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+.scare-shake {
+  animation: scare-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 260ms ease-out both;
+}
